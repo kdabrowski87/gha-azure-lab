@@ -10,6 +10,8 @@ on:
 jobs:
   hello:
     runs-on: ubuntu-latest
+    outputs:
+      wersja: ${{ steps.ver.outputs.wersja }}
     steps:
       - name: Pobierz kod repo
         uses: actions/checkout@v7
