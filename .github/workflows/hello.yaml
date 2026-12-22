@@ -42,9 +42,14 @@ jobs:
         if: github.event_name == 'pull_request'
         run: echo "To jest PR"
 
+      - name: Nadaj wersję
+        id: ver
+        run: echo "wersja=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
   po-hello:
     runs-on: ubuntu-latest
     needs: hello            # wystartuje dopiero, gdy 'hello' się powiedzie
     if: always()   
     steps:
       - run: echo "Job 'hello' zakończony sukcesem"
+      - run: echo "Dostałem wersję ${{ needs.hello.outputs.wersja }}"
