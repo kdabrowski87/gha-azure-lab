@@ -63,3 +63,21 @@ jobs:
         env: [dev, prod]
     steps:
       - run: echo "Wdrażam na ${{ matrix.env }}"
+
+  produkuj:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "wynik z joba A" > raport.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: raport
+          path: raport.txt
+
+  odbierz:
+    runs-on: ubuntu-latest
+    needs: produkuj
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: raport
+      - run: cat raport.txt
