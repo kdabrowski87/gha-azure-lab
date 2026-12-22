@@ -8,6 +8,6 @@ variable "location" {
 }
 
 resource "azurerm_resource_group" "lab" {
-  name     = "gha-lab-rg"
+  name = "gha-lab-rg"
   location = var.location
 }
