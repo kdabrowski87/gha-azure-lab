@@ -7,7 +7,12 @@ variable "location" {
   default = "westeurope"
 }
 
-resource "azurerm_resource_group" "lab" {
-  name     = "gha-lab-rg"
-  location = var.location
+data "azurerm_resource_group" "lab" {
+  name = "gha-lab-rg"
+}
+
+resource "azurerm_user_assigned_identity" "app" {
+  name                = "id-gha-lab-app"
+  resource_group_name = data.azurerm_resource_group.lab.name
+  location            = data.azurerm_resource_group.lab.location
 }
