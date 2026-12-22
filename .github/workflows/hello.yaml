@@ -55,3 +55,11 @@ jobs:
     steps:
       - run: echo "Job 'hello' zakończony sukcesem"
       - run: echo "Dostałem wersję ${{ needs.hello.outputs.wersja }}"
+
+  srodowiska:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [dev, prod]
+    steps:
+      - run: echo "Wdrażam na ${{ matrix.env }}"
