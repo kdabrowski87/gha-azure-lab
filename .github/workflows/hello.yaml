@@ -27,8 +27,8 @@ jobs:
           az version
           ls -la
 
-      - name: Wymuszenie błędu
-        run: exit 1
+      - name: Podsumowanie
+        run: echo "### Deploy OK :rocket:" >> $GITHUB_STEP_SUMMARY
 
   po-hello:
     runs-on: ubuntu-latest
