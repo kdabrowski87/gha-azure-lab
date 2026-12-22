@@ -116,6 +116,12 @@ resource "azurerm_role_assignment" "apply_state" {
   principal_id         = azurerm_user_assigned_identity.apply.principal_id
 }
 
+resource "azurerm_role_assignment" "me_state" {
+  scope                = azurerm_storage_container.tfstate.id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = data.azurerm_client_config.current.object_id
+}
+
 output "tenant_id" { value = data.azurerm_client_config.current.tenant_id }
 output "subscription_id" { value = data.azurerm_client_config.current.subscription_id }
 output "plan_client_id" { value = azurerm_user_assigned_identity.plan.client_id }
