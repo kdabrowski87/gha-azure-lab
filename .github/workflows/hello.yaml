@@ -38,6 +38,10 @@ jobs:
           MOJ_SEKRET: ${{ secrets.TEST_SECRET }}
         run: echo "Sekret to $MOJ_SEKRET"
 
+      - name: Tylko na PR
+        if: github.event_name == 'pull_request'
+        run: echo "To jest PR"
+
   po-hello:
     runs-on: ubuntu-latest
     needs: hello            # wystartuje dopiero, gdy 'hello' się powiedzie
