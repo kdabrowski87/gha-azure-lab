@@ -32,6 +32,7 @@ jobs:
     permissions:
       contents: read
       id-token: write        # pozwala pobrać token dla Azure
+      pull-requests: write
     env:
       ARM_USE_OIDC: "true"
       ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
@@ -46,8 +47,22 @@ jobs:
       - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "~1.17.0"
+          terraform_wrapper: false
 
       - run: terraform init -backend-config="storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}"
 
       # -lock=false, bo tożsamość "plan" może tylko czytać
-      - run: terraform plan -lock=false
+      - run: terraform plan -lock=false -no-color | tee plan.txt
+        shell: bash
+
+      - name: Komentarz z planem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo '### Terraform plan'
+            echo '```'
+            cat plan.txt
+            echo '```'
+          } > comment.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md
