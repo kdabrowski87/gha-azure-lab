@@ -83,6 +83,14 @@ resource "azurerm_federated_identity_credential" "plan" {
   subject                   = "${local.repo}:pull_request"
 }
 
+resource "azurerm_federated_identity_credential" "plan_main" {
+  name                      = "github-main"
+  user_assigned_identity_id = azurerm_user_assigned_identity.plan.id
+  audience                  = ["api://AzureADTokenExchange"]
+  issuer                    = "https://token.actions.githubusercontent.com"
+  subject                   = "${local.repo}:ref:refs/heads/main"
+}
+
 resource "azurerm_federated_identity_credential" "apply" {
   name                      = "github-prod"
   user_assigned_identity_id = azurerm_user_assigned_identity.apply.id
