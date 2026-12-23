@@ -11,9 +11,11 @@ terraform {
 
 provider "azurerm" {
   features {}
+  subscription_id     = var.subscription_id
   storage_use_azuread = true
 }
 
+variable "subscription_id" { type = string }
 variable "github_login" { type = string }
 variable "github_owner_id" { type = string }
 variable "github_repo_id" { type = string }
